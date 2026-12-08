@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applicants – MWU EvaSUE Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="admin.css"></head>
+<body class="guard" data-mode="all"><main class="main">
+<div class="top"><button aria-label="Menu">☰</button><strong>MWU EvaSUE Admin</strong></div>
+<h1>Applicants</h1><p class="sub">All active applications. Archived ones are under the View filter. <span id="count"></span></p>
+<div class="bx"><input id="q" type="search" placeholder="Search name or phone" aria-label="Search">
+<select id="g" aria-label="Gender"><option value="">Gender: any</option><option>Male</option><option>Female</option></select>
+<select id="s" aria-label="Stream"><option value="">Stream: any</option><option>Natural</option><option>Social</option></select>
+<select id="c1" aria-label="First choice"></select><select id="at" aria-label="Assigned team"></select><select id="view" aria-label="View"><option value="active">View: active</option><option value="archived">View: archived</option></select></div>
+<div class="card tw"><table><thead><tr><th>Student</th><th>Phone</th><th>Gender</th><th>Stream</th><th>1st choice</th><th>2nd choice</th><th>3rd choice</th><th>Assigned team</th><th>Status</th><th>Actions</th></tr></thead><tbody id="body"></tbody></table></div>
+</main>
+<dialog id="dlg"><h2 id="dname" style="margin:0"></h2><dl id="dinfo"></dl>
+<div class="as" id="asg"><select id="team" aria-label="Team"></select><button class="btn" id="go">Assign team</button></div><div id="hist"></div>
+<div class="as"><button class="sm" id="close">Close</button></div></dialog>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="admin.js"></script><script src="applicants.js"></script></body></html>
