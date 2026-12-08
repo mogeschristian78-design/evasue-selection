@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview – MWU EvaSUE Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="admin.css"></head>
+<body class="guard"><main class="main">
+<div class="top"><button aria-label="Menu">☰</button><strong>MWU EvaSUE Admin</strong></div>
+<h1>Overview</h1><p class="sub">Live numbers from the applications database (archived applications excluded).</p>
+<div class="cards" id="cards"><div class="card"><div class="n">…</div><div class="l">Loading</div></div></div>
+<div class="card"><h2 style="margin-top:0;font-size:1.1rem">Assigned students by team</h2>
+<table><thead><tr><th>Team</th><th>Members</th><th>Share of assigned</th></tr></thead><tbody id="teams"></tbody></table></div>
+</main>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="admin.js"></script>
+<script>
+(async () => {
+  if (!(await EVA.requireAdmin())) return;
+  EVA.shell('index.html');
+  const sb = EVA.sb;
+  try {
+    const [t, tm, a] = await Promise.all([
+      sb.from('applications').select('id', { count: 'exact', head: true }).eq('archived', false),
+      sb.from('teams').select('name').order('sort'),
+      sb.from('applications').select('assigned_team').eq('archived', false).not('assigned_team', 'is', null).limit(5000)]);
+    for (const r of [t, tm, a]) if (r.error) throw r.error;
+    const total = t.count, assigned = a.data.length, teams = tm.data.map(x => x.name);
+    const card = (n, l, c = '') => `<div class="card ${c}"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+    document.getElementById('cards').innerHTML = card(total, 'Total applicants') + card(assigned, 'Assigned students') +
+      card(total - assigned, 'Unassigned students', 'warn') + card(teams.length, 'Total teams');
+    const cnt = Object.fromEntries(teams.map(n => [n, 0])); a.data.forEach(r => cnt[r.assigned_team]++);
+    document.getElementById('teams').innerHTML = teams.map(n => {
+      const pct = assigned ? Math.round(cnt[n] / assigned * 100) : 0;
+      return `<tr><td>${n}</td><td>${cnt[n]}</td><td><div class="bar"><i style="width:${pct}%"></i></div></td></tr>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('cards').innerHTML = '<div class="empty">Could not load data. Check that admin-migration.sql was run and your account is listed as an admin.</div>';
+    console.error(e);
+  }
+})();
+</script></body></html>

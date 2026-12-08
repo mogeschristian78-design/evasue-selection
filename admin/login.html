@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login – MWU EvaSUE Fellowship</title><meta name="robots" content="noindex"><link rel="stylesheet" href="admin.css"></head>
+<body><main class="login"><div class="card">
+<h1>Admin sign in</h1><p class="sub">MWU EvaSUE Fellowship team management</p>
+<div class="msg" id="msg" role="alert"></div>
+<form id="f" novalidate>
+<label class="field">Email<input id="email" type="email" autocomplete="username" required></label>
+<label class="field">Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="btn" id="go">Sign in</button></form></div></main>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="admin.js"></script>
+<script>
+const { sb, isAdmin } = EVA, msg = document.getElementById('msg'), go = document.getElementById('go');
+if (location.search.includes('denied')) msg.textContent = 'This account is not authorized for the admin area.';
+sb.auth.getSession().then(async ({ data: { session } }) => { if (await isAdmin(session)) location.replace('index.html'); });
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault(); msg.textContent = '';
+  const email = document.getElementById('email').value.trim(), password = document.getElementById('pw').value;
+  if (!email || !password) { msg.textContent = 'Enter your email and password.'; return; }
+  go.disabled = true; go.textContent = 'Signing in…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { msg.textContent = 'Sign in failed. Check your email and password.'; go.disabled = false; go.textContent = 'Sign in'; return; }
+  if (!(await isAdmin(data.session))) { await sb.auth.signOut(); msg.textContent = 'This account is not authorized for the admin area.'; go.disabled = false; go.textContent = 'Sign in'; return; }
+  location.replace('index.html');
+};
+</script></body></html>
