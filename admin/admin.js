@@ -26,7 +26,7 @@
   }
   const NAV = [['index.html', '📊', 'Overview'], ['applicants.html', '👥', 'Applicants'], ['unassigned.html', '⏳', 'Unassigned Students'],
     ['teams.html', '🧩', 'Team Management'], ['reports.html', '📄', 'Reports'], ['settings.html', '⚙️', 'Settings']];
-  const BUILT = ['index.html', 'applicants.html', 'unassigned.html'];
+  const BUILT = ['index.html', 'applicants.html', 'unassigned.html', 'teams.html'];
   function shell(active) {
     const links = NAV.map(([h, i, l]) => BUILT.includes(h)
       ? `<a href="${h}" class="${h === active ? 'on' : ''}"><span aria-hidden="true">${i}</span>${l}</a>`
