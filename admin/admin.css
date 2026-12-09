@@ -31,3 +31,4 @@ dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:12px 0}dt{co
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.tg .card .n{margin:4px 0 12px}.tg .card h3{margin:0;font-size:1rem}
 .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tb h2{margin:0;flex:1;font-size:1.3rem}.tb input{padding:9px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;min-width:180px}
 @media print{.side,.top,.tb button,.tb input,.sm,#toast{display:none!important}.main{margin:0;padding:0}.card{box-shadow:none;border:0}body{background:#fff}}
+@media print{.noprint{display:none!important}}.ex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}h2.s{font-size:1.1rem;margin:0 0 10px}
