@@ -28,3 +28,6 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12p
 dialog{border:0;border-radius:14px;padding:22px;width:min(520px,94vw);box-shadow:0 10px 40px #0005}dialog::backdrop{background:#0006}
 dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:12px 0}dt{color:var(--mu)}dd{margin:0}.hist{font-size:.85rem;color:var(--mu);margin:8px 0 0;padding-left:18px}
 .as{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.as select{flex:1;padding:10px;border:1px solid var(--bd);border-radius:8px;font:inherit;min-width:160px}.as .btn{width:auto}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.tg .card .n{margin:4px 0 12px}.tg .card h3{margin:0;font-size:1rem}
+.tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tb h2{margin:0;flex:1;font-size:1.3rem}.tb input{padding:9px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;min-width:180px}
+@media print{.side,.top,.tb button,.tb input,.sm,#toast{display:none!important}.main{margin:0;padding:0}.card{box-shadow:none;border:0}body{background:#fff}}
