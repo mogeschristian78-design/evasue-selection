@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Management – MWU EvaSUE Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="admin.css"></head>
+<body class="guard"><main class="main">
+<div class="top"><button aria-label="Menu">☰</button><strong>MWU EvaSUE Admin</strong></div>
+<div id="v1"><h1>Team Management</h1><p class="sub">Members are read live from each student's assigned team (archived students are excluded).</p><div class="tg" id="tg"></div></div>
+<div id="v2" hidden><div class="tb"><button class="sm" id="back">← All teams</button><h2 id="tn"></h2>
+<input id="q" type="search" placeholder="Search members" aria-label="Search members"><button class="sm" id="csv">Export CSV</button><button class="sm" id="prn">Print</button></div>
+<div class="card tw"><table><thead><tr><th>No.</th><th>Full name</th><th>Phone</th><th>Gender</th><th>Stream</th><th>Assigned on</th><th>Actions</th></tr></thead><tbody id="mb"></tbody></table></div></div>
+</main>
+<dialog id="dlg"><h2 id="dname" style="margin:0"></h2><dl id="dinfo"></dl>
+<div class="as"><select id="team" aria-label="New team"></select><button class="btn" id="go">Reassign</button></div>
+<div class="as"><button class="sm" id="close">Close</button></div></dialog>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="admin.js"></script><script src="teams.js"></script></body></html>
